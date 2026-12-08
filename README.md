@@ -70,3 +70,12 @@ npm run build && npm run start
 
 - Market data: [Powered by CoinGecko API](https://www.coingecko.com/en/api)
 - On-chain DEX pool data: [On-chain data provided by GeckoTerminal](https://www.geckoterminal.com)
+
+
+---
+
+## Latest Suite Upgrades (CoinGecko × Solana Intelligence Suite)
+- **Multi-Agent Council Execution Pipeline:** Live 5-stage visual pipeline (`Planner Core → On-Chain Auditor → Flow Analyst → Market Oracle → Chief Strategist`) with per-tool latency telemetry (`ms`).
+- **Session Mission Memory & Markdown Export:** Switch seamlessly between recent agent missions in session memory and export verified, source-cited reports as `.md` files.
+- **Developer API & Webhook-Ready Exports:** Built-in `curl` integration snippet for `/api/agent` and one-click JSON signal export from the 30s Autonomous Monitor.
+- **Cross-App Suite Links:** Direct navigation to [SolGuard](https://solguard-five.vercel.app/) and [SolPulse](https://solpulse-beta.vercel.app/).

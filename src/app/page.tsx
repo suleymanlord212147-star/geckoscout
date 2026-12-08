@@ -176,6 +176,22 @@ export default function HomePage() {
                 SOL ${monitorData.solPriceUsd.toFixed(2)}
               </span>
             )}
+            <a
+              href="https://solguard-five.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 font-medium text-emerald-300 transition hover:bg-emerald-500/20 sm:inline-flex"
+            >
+              SolGuard ↗
+            </a>
+            <a
+              href="https://solpulse-beta.vercel.app/"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1.5 font-medium text-cyan-300 transition hover:bg-cyan-500/20 sm:inline-flex"
+            >
+              SolPulse ↗
+            </a>
             <ScoutGuideButton
               onClick={() => {
                 setTourStep(0);
