@@ -6,6 +6,8 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Download,
+  History,
   Play,
   Radar,
   RefreshCw,
@@ -56,6 +58,7 @@ export default function HomePage() {
   const [prompt, setPrompt] = useState(MISSIONS[0]);
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<AgentResponse | null>(null);
+  const [history, setHistory] = useState<AgentResponse[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -81,6 +84,9 @@ export default function HomePage() {
         setError(json.error || "Agent run failed.");
       } else {
         setResult(json);
+        setHistory((prev) =>
+          [json, ...prev.filter((item) => item.prompt !== json.prompt)].slice(0, 5)
+        );
       }
     } catch {
       setError("Network error while running agent.");
@@ -277,20 +283,71 @@ export default function HomePage() {
                         Verified Agent Synthesis · Zero Invented Numbers
                       </span>
                       <h2 className="mt-0.5 text-lg font-bold text-white">{result.prompt}</h2>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                        <span>{result.trace.length} live tool calls</span>
+                        <span>·</span>
+                        <span>
+                          {result.trace.reduce((acc, t) => acc + (t.durationMs || 0), 0)}ms total latency
+                        </span>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(result.briefMarkdown);
-                        setCopied(true);
-                        setTimeout(() => setCopied(false), 2000);
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-200 hover:bg-violet-500/20"
-                    >
-                      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                      {copied ? "Copied Brief" : "Copy Brief"}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(result.briefMarkdown);
+                          setCopied(true);
+                          setTimeout(() => setCopied(false), 2000);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/40 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-200 hover:bg-violet-500/20"
+                      >
+                        {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                        {copied ? "Copied Brief" : "Copy Brief"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const blob = new Blob([result.briefMarkdown], {
+                            type: "text/markdown;charset=utf-8",
+                          });
+                          const a = document.createElement("a");
+                          a.href = URL.createObjectURL(blob);
+                          a.download = "geckoscout-agent-report.md";
+                          a.click();
+                          URL.revokeObjectURL(a.href);
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-violet-400/50 hover:text-white"
+                      >
+                        <Download className="h-3.5 w-3.5 text-violet-300" /> Export .md
+                      </button>
+                    </div>
                   </div>
+
+                  {history.length > 1 && (
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-800/70 pt-3">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                        <History className="h-3 w-3 text-violet-300" /> Session Memory:
+                      </span>
+                      {history.map((item) => (
+                        <button
+                          key={item.prompt}
+                          type="button"
+                          onClick={() => {
+                            setPrompt(item.prompt);
+                            setResult(item);
+                          }}
+                          className={`max-w-[180px] truncate rounded-md border px-2 py-0.5 text-[11px] transition ${
+                            result.prompt === item.prompt
+                              ? "border-violet-400/60 bg-violet-500/15 text-violet-200"
+                              : "border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
+                          }`}
+                          title={item.prompt}
+                        >
+                          {item.prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
                     {result.findings.map((f) => (
