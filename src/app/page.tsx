@@ -465,13 +465,33 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={tickMonitor}
-                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50"
-              >
-                <RefreshCw className="h-3.5 w-3.5" /> Scan Watchlist Now
-              </button>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={tickMonitor}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" /> Scan Now
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!monitorData) return;
+                    const blob = new Blob([JSON.stringify(monitorData, null, 2)], {
+                      type: "application/json;charset=utf-8",
+                    });
+                    const a = document.createElement("a");
+                    a.href = URL.createObjectURL(blob);
+                    a.download = "geckoscout-signals.json";
+                    a.click();
+                    URL.revokeObjectURL(a.href);
+                  }}
+                  disabled={!monitorData}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 py-2 text-xs font-medium text-slate-200 hover:border-cyan-400/50 disabled:opacity-50"
+                >
+                  <Download className="h-3.5 w-3.5 text-cyan-300" /> Export JSON
+                </button>
+              </div>
 
               <div className="mt-4 space-y-2">
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
