@@ -37,8 +37,23 @@ export async function callCoinGecko(path: string): Promise<{ data: unknown; sour
 }
 
 export async function callGeckoTerminal(path: string): Promise<{ data: unknown; source: string }> {
+  const { baseUrl, headers } = getCoinGeckoConfig();
+  if (baseUrl === PRO_CG_BASE) {
+    try {
+      const proRes = await fetch(`${PRO_CG_BASE}/onchain${path}`, {
+        headers: { Accept: "application/json", ...headers },
+        next: { revalidate: 20 },
+      });
+      if (proRes.ok) {
+        return { data: await proRes.json(), source: `${PRO_CG_BASE}/onchain${path}` };
+      }
+    } catch {
+      // Fallback to public GeckoTerminal below
+    }
+  }
   const res = await fetch(`${GECKOTERMINAL_BASE}${path}`, {
     headers: { Accept: "application/json;version=20230302" },
+    next: { revalidate: 20 },
   });
   if (!res.ok) throw new Error(`GeckoTerminal HTTP ${res.status}`);
   return { data: await res.json(), source: `${GECKOTERMINAL_BASE}${path}` };
