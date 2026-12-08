@@ -9,26 +9,26 @@ export const SCOUT_TOUR_STEPS = [
   {
     targetId: "tour-scout-prompt",
     placement: "below" as const,
-    title: "1. Give the Agent a Research Mission",
+    title: "1. Launch Multi-Agent Research Missions",
     icon: Bot,
     accent: "text-violet-400",
-    body: "Type any Solana token/comparison question or pick a preset above—GeckoScout plans and runs live CoinGecko & Solana RPC tools automatically.",
+    body: "Type any Solana token/comparison mission or click a preset—watch the Orbital Core & 5-stage Multi-Agent Council Pipeline (Solana RPC, GeckoTerminal, CoinGecko) run live.",
   },
   {
     targetId: "tour-scout-trace",
     placement: "right-outside" as const,
-    title: "2. Inspect Grounded Tool Calls & Evidence",
+    title: "2. Session Memory, Evidence Trace & Export .md",
     icon: Terminal,
     accent: "text-emerald-400",
-    body: "Every metric is cited to an exact CoinGecko, GeckoTerminal, or Solana RPC endpoint—expand any step to verify raw JSON evidence.",
+    body: "Inspect source-cited findings, latency (ms), and raw JSON tool traces. Switch between prior runs via Session Memory or download reports with Export .md.",
   },
   {
     targetId: "tour-scout-monitor",
     placement: "left-outside" as const,
-    title: "3. Autonomous 30s Background Monitor",
+    title: "3. 30s Autonomous Monitor, JSON & Dev API",
     icon: Radar,
     accent: "text-cyan-400",
-    body: "Set your buy-pressure & liquidity thresholds on the right—the agent autonomously scans Solana pools every 30 seconds and logs live alerts.",
+    body: "Set Min 1h Buy % and Liquidity thresholds for 30s scanning, download signals via Export JSON, copy the Developer API curl snippet, or jump to SolGuard & SolPulse.",
   },
 ];
 
