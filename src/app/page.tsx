@@ -133,9 +133,16 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070812] text-slate-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#070812] text-slate-100">
+      {/* Ambient Cyber Grid & Neural Glow */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="cyber-grid-bg absolute inset-0 opacity-75" />
+        <div className="animate-float-slow absolute -left-32 -top-28 h-96 w-96 rounded-full bg-violet-500/15 blur-[125px]" />
+        <div className="animate-float-slow absolute -right-32 top-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
+      </div>
+
       {/* Header */}
-      <header className="border-b border-slate-800/80 bg-[#0b0d1b]/90 backdrop-blur">
+      <header className="border-b border-slate-800/80 bg-[#0b0d1b]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 text-slate-950 shadow-lg shadow-violet-500/20">
@@ -175,8 +182,37 @@ export default function HomePage() {
         {/* Agent Mission Prompt Box */}
         <div
           id="tour-scout-prompt"
-          className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 shadow-xl"
+          className="glass-panel rounded-2xl border border-slate-800 bg-slate-900/75 p-5 shadow-xl backdrop-blur"
         >
+          <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-800/70 pb-3">
+            <div className="flex items-center gap-3">
+              {/* Animated Orbital AI Core */}
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center">
+                <div
+                  className={`absolute inset-0 rounded-full border border-dashed border-violet-400/50 ${
+                    running ? "animate-orbit-fast" : "animate-orbit"
+                  }`}
+                />
+                <div className="animate-orbit-reverse absolute inset-1 rounded-full border border-cyan-400/40" />
+                <div
+                  className={`h-3 w-3 rounded-full bg-gradient-to-tr from-violet-400 to-cyan-300 shadow-[0_0_12px_rgba(167,139,250,0.8)] ${
+                    running ? "animate-ping" : "animate-pulse"
+                  }`}
+                />
+              </div>
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-violet-300">
+                  {running ? "Neural Planner Active · Querying Live Tools..." : "Autonomous Core Ready"}
+                </div>
+                <div className="text-[11px] text-slate-400">
+                  Solana RPC + CoinGecko Analyst API + GeckoTerminal Pools
+                </div>
+              </div>
+            </div>
+            <span className="hidden rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-[11px] font-medium text-violet-200 sm:inline-flex">
+              Multi-Step Tool Execution
+            </span>
+          </div>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -234,7 +270,7 @@ export default function HomePage() {
             {result && (
               <>
                 {/* Findings & Cited Sources */}
-                <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+                <div className="glass-panel animate-fade-up rounded-2xl border border-slate-800 bg-slate-900/75 p-5 backdrop-blur">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-violet-300">
