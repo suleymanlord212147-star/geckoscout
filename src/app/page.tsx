@@ -5,6 +5,7 @@ import {
   Bot,
   Check,
   CheckCircle2,
+  Code2,
   Copy,
   Download,
   History,
@@ -13,6 +14,7 @@ import {
   RefreshCw,
   Terminal,
 } from "lucide-react";
+import AgentPipelineGraph from "@/components/AgentPipelineGraph";
 import ScoutGuideModal, { SCOUT_TOUR_KEY, ScoutGuideButton } from "@/components/ScoutGuideModal";
 
 interface AgentResponse {
@@ -270,6 +272,9 @@ export default function HomePage() {
           </div>
         )}
 
+        {/* Live Multi-Agent Council Pipeline */}
+        <AgentPipelineGraph running={running} trace={result?.trace || []} />
+
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left: Grounded Report + Tool Trace */}
           <div id="tour-scout-trace" className="space-y-6 lg:col-span-8">
@@ -522,6 +527,19 @@ export default function HomePage() {
                   </p>
                 )}
               </div>
+
+              {/* Developer Webhook / API Integration Snippet */}
+              <details className="mt-4 rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-xs">
+                <summary className="flex cursor-pointer items-center gap-1.5 font-medium text-slate-300 hover:text-white">
+                  <Code2 className="h-3.5 w-3.5 text-violet-300" />
+                  Developer API & Webhook Integration (curl)
+                </summary>
+                <pre className="mt-2 overflow-x-auto rounded-lg bg-black/60 p-2.5 font-mono text-[10px] text-cyan-300">
+{`curl -X POST https://geckoscout.vercel.app/api/agent \\
+  -H "Content-Type: application/json" \\
+  -d '{"prompt":"${prompt.replace(/"/g, '\\"')}"}'`}
+                </pre>
+              </details>
             </div>
           </div>
         </div>
